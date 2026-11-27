@@ -1,0 +1,25 @@
+{
+  "HomePage": {
+    "button": {
+      "deployNow": "Deploy Now",
+      "documentation": "Documentation"
+    },
+    "heading": {
+      "getStarted": "To get started, edit the <code>page.tsx</code> file."
+    },
+    "image": {
+      "alt": {
+        "nextjsLogo": "Next.js logo",
+        "vercelLogomark": "Vercel logomark"
+      }
+    },
+    "paragraph": {
+      "startingPoint": "Looking for a starting point or more instructions? Head over to <templatesLink>Templates</templatesLink> or the <learningLink>Learning</learningLink> center."
+    },
+    "title": "Templates"
+  },
+  "UiLocaleSwitcher": {
+    "ariaLabel": "Change display language",
+    "changeError": "Could not change language"
+  }
+}

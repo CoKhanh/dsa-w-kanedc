@@ -1,0 +1,25 @@
+{
+  "HomePage": {
+    "button": {
+      "deployNow": "Triển khai ngay",
+      "documentation": "Tài liệu"
+    },
+    "heading": {
+      "getStarted": "Để bắt đầu, hãy chỉnh sửa tệp <code>page.tsx</code>."
+    },
+    "image": {
+      "alt": {
+        "nextjsLogo": "Logo Next.js",
+        "vercelLogomark": "Biểu trưng Vercel"
+      }
+    },
+    "paragraph": {
+      "startingPoint": "Bạn đang tìm điểm khởi đầu hoặc thêm hướng dẫn? Hãy xem <templatesLink>Mẫu</templatesLink> hoặc trung tâm <learningLink>Học tập</learningLink>."
+    },
+    "title": "Mẫu"
+  },
+  "UiLocaleSwitcher": {
+    "ariaLabel": "Thay đổi ngôn ngữ hiển thị",
+    "changeError": "Không thể thay đổi ngôn ngữ"
+  }
+}
