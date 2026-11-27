@@ -4,8 +4,8 @@ import { useState, useTransition } from "react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { ESupportedDisplayLanguage } from "@/lib/i18n/constants";
-import { changeUiLocaleAction } from "@/lib/i18n/actions/change-ui-locale-action";
-import { getSavedUiLocale } from "@/lib/i18n/get-saved-ui-locale";
+import { changeUiLocaleAction } from "@/lib/i18n/actions/change-ui-locale-action/change-ui-locale-action";
+import { getSavedUiLocale } from "@/lib/i18n/get-saved-ui-locale/get-saved-ui-locale";
 
 export const CHANGE_UI_LOCALE_ERROR_TOAST_ID = "change-ui-locale-error";
 
@@ -64,7 +64,8 @@ export function UiLocaleSwitcher() {
                   });
                 }}
               >
-                {item.icon} {format.displayName(item.code, { type: "language" })}
+                {item.icon}{" "}
+                {format.displayName(item.code, { type: "language" })}
               </button>
             </li>
           ))}
