@@ -1,7 +1,10 @@
 import { Db, MongoClient } from "mongodb";
+import { UserModel } from "./entities/users/model";
 
 export function getModels(db: Db) {
-  return {};
+  return {
+    users: new UserModel(db),
+  };
 }
 
 export async function connectDatabase({ uri }: { uri: string }) {
