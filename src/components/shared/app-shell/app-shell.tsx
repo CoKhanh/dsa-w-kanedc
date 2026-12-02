@@ -2,17 +2,14 @@
 
 import { ReactNode } from "react";
 import { AppSidebar } from "@/components/shared/app-sidebar/app-sidebar";
-import { AppHeader } from "@/components/shared/app-header/app-header";
+import {
+  AppHeader,
+  AppHeaderProps,
+} from "@/components/shared/app-header/app-header";
 
 export interface AppShellProps {
   children: ReactNode;
-  headerProps: {
-    title: string;
-    status?: { label: string; variant?: "active" | "inactive" | "warning" };
-    actions?: React.ReactNode;
-    user?: { email: string; name?: string; avatarUrl?: string };
-    repoContext?: string;
-  };
+  headerProps: AppHeaderProps;
 }
 
 export function AppShell({ children, headerProps }: AppShellProps) {

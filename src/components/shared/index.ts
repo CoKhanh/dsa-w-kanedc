@@ -8,5 +8,4 @@ export * from "./neon-badge";
 export * from "./neon-table";
 export * from "./neon-slider";
 export * from "./neon-checkbox";
-export * from "./gradient-avatar";
 export * from "./neon-tabs";

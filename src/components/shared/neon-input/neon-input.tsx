@@ -165,7 +165,7 @@ export const NeonSelect = forwardRef<HTMLSelectElement, NeonSelectProps>(
           {...props}
         >
           {placeholder && (
-            <option value="" disabled selected>
+            <option value="" disabled>
               {placeholder}
             </option>
           )}

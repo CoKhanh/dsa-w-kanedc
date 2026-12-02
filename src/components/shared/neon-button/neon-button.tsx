@@ -7,6 +7,7 @@ export interface NeonButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>
   variant?: "primary" | "secondary" | "outline-accent" | "ghost";
   size?: "default" | "sm" | "xs" | "icon";
   loading?: boolean;
+  fullWidth?: boolean;
 }
 
 export const NeonButton = forwardRef<HTMLButtonElement, NeonButtonProps>(
@@ -16,6 +17,7 @@ export const NeonButton = forwardRef<HTMLButtonElement, NeonButtonProps>(
       variant = "primary",
       size = "default",
       loading = false,
+      fullWidth = false,
       disabled,
       children,
       ...props
@@ -23,7 +25,7 @@ export const NeonButton = forwardRef<HTMLButtonElement, NeonButtonProps>(
     ref
   ) => {
     const baseClasses =
-      "inline-flex items-center justify-center font-sans font-bold uppercase tracking-[0.05em] transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed";
+      "inline-flex items-center justify-center font-sans font-bold uppercase tracking-[0.5px] transition-all duration-100 disabled:opacity-50 disabled:cursor-not-allowed";
 
     const variantClasses = {
       primary: "btn-primary",
@@ -33,16 +35,22 @@ export const NeonButton = forwardRef<HTMLButtonElement, NeonButtonProps>(
     };
 
     const sizeClasses = {
-      default: "h-9 gap-1.5 px-4",
-      sm: "h-7 gap-1 rounded-[6px] px-2.5 text-xs",
-      xs: "h-6 gap-1 rounded-[4px] px-2 text-xs",
-      icon: "size-8",
+      default: "gap-2 px-6 py-3",
+      sm: "gap-1.5 rounded-[8px] px-4 py-2 text-xs",
+      xs: "gap-1 rounded-[6px] px-3 py-1.5 text-xs",
+      icon: "size-10",
     };
 
     return (
       <button
         ref={ref}
-        className={`${baseClasses} ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
+        className={cn(
+          baseClasses,
+          variantClasses[variant],
+          sizeClasses[size],
+          fullWidth && "btn-primary--full",
+          className
+        )}
         disabled={disabled || loading}
         {...props}
       >

@@ -4,23 +4,22 @@ import { useState, useRef, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { GradientAvatar } from "@/components/shared/gradient-avatar/gradient-avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
 
 export interface AppHeaderProps {
-  title: string;
-  status?: { label: string; variant?: "active" | "inactive" | "warning" };
   actions?: React.ReactNode;
   user?: { email: string; name?: string; avatarUrl?: string };
-  repoContext?: string;
+  courseCode?: string;
 }
 
-export function AppHeader({
-  title,
-  status,
-  actions,
-  user,
-  repoContext,
-}: AppHeaderProps) {
+export function AppHeader({ actions, user, courseCode }: AppHeaderProps) {
   const pathname = usePathname();
   const router = useRouter();
   const t = useTranslations("Header");
@@ -42,22 +41,31 @@ export function AppHeader({
 
   return (
     <header
-      className="fixed left-[88px] right-4 top-4 z-30 h-16 surface-card flex items-center justify-between px-6 canvas-grid"
+      className="fixed left-[88px] right-4 top-4 z-30 h-16 surface-card flex items-center justify-between px-6 bg-transparent backdrop-blur-md"
       role="banner"
     >
       <div className="flex items-center gap-4">
-        {status && <span className="status-pill">{status.label}</span>}
-        <h1 className="page-title">{title}</h1>
+        <Breadcrumb className="text-text-secondary font-mono">
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink render={<a href="#">Courses</a>} />
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink
+                render={
+                  <a href="#" className="text-accent-green">
+                    {courseCode}
+                  </a>
+                }
+              />
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
       </div>
 
       <div className="flex items-center gap-4">
         {actions}
-
-        {repoContext && (
-          <span className="hidden sm:block body-text text-text-secondary px-3 py-1.5 rounded-[6px] bg-recessed border border-border-input font-mono text-xs">
-            {repoContext}
-          </span>
-        )}
 
         {user && (
           <div className="relative" ref={userMenuRef}>
@@ -68,11 +76,10 @@ export function AppHeader({
               aria-expanded={userMenuOpen}
               aria-haspopup="true"
             >
-              <GradientAvatar
-                fallback={user.name || user.email}
-                src={user.avatarUrl}
-                size="md"
-              />
+              <Avatar>
+                <AvatarImage src="https://github.com/shadcn.png" />
+                <AvatarFallback>CN</AvatarFallback>
+              </Avatar>
               <span className="hidden sm:block body-text text-text-secondary max-w-[160px] truncate">
                 {user.email}
               </span>

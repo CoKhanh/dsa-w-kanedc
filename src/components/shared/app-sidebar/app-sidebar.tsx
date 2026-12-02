@@ -132,7 +132,7 @@ export function AppSidebar() {
 
   return (
     <aside
-      className="fixed left-4 top-4 bottom-4 z-40 w-14 surface-card flex flex-col items-center justify-between p-4 canvas-grid"
+      className="fixed left-4 top-4 bottom-4 z-40 w-14 surface-card flex flex-col items-center justify-between p-4 bg-transparent"
       aria-label="Main navigation"
     >
       <div className="flex flex-col items-center gap-6">
