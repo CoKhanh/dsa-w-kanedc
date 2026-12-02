@@ -21,5 +21,19 @@
   "UiLocaleSwitcher": {
     "ariaLabel": "Change display language",
     "changeError": "Could not change language"
+  },
+  "Sidebar": {
+    "Dashboard": "Dashboard",
+    "Courses": "Courses",
+    "Calendar": "Calendar",
+    "People": "People",
+    "Settings": "Settings",
+    "help": "Help",
+    "notifications": "Notifications"
+  },
+  "Header": {
+    "profile": "Profile",
+    "settings": "Settings",
+    "signOut": "Sign Out"
   }
 }

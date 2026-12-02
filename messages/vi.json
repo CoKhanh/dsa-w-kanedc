@@ -21,5 +21,19 @@
   "UiLocaleSwitcher": {
     "ariaLabel": "Thay đổi ngôn ngữ hiển thị",
     "changeError": "Không thể thay đổi ngôn ngữ"
+  },
+  "Sidebar": {
+    "Dashboard": "Bảng điều khiển",
+    "Courses": "Khóa học",
+    "Calendar": "Lịch",
+    "People": "Người dùng",
+    "Settings": "Cài đặt",
+    "help": "Trợ giúp",
+    "notifications": "Thông báo"
+  },
+  "Header": {
+    "profile": "Hồ sơ",
+    "settings": "Cài đặt",
+    "signOut": "Đăng xuất"
   }
 }
