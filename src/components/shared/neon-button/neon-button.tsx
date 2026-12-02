@@ -2,6 +2,7 @@
 
 import { forwardRef, ButtonHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
+import { Button as BaseButton } from "@/components/ui/button";
 
 export interface NeonButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "primary" | "secondary" | "outline-accent" | "ghost";
@@ -9,6 +10,20 @@ export interface NeonButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>
   loading?: boolean;
   fullWidth?: boolean;
 }
+
+const neonVariantClasses = {
+  primary: "btn-primary",
+  secondary: "btn-secondary",
+  "outline-accent": "btn-outline-accent",
+  ghost: "btn-ghost",
+};
+
+const neonSizeClasses = {
+  default: "gap-2 px-6 py-3",
+  sm: "gap-1.5 rounded-[8px] px-4 py-2 text-xs",
+  xs: "gap-1 rounded-[6px] px-3 py-1.5 text-xs",
+  icon: "size-10",
+};
 
 export const NeonButton = forwardRef<HTMLButtonElement, NeonButtonProps>(
   (
@@ -24,30 +39,14 @@ export const NeonButton = forwardRef<HTMLButtonElement, NeonButtonProps>(
     },
     ref
   ) => {
-    const baseClasses =
-      "inline-flex items-center justify-center font-sans font-bold uppercase tracking-[0.5px] transition-all duration-100 disabled:opacity-50 disabled:cursor-not-allowed";
-
-    const variantClasses = {
-      primary: "btn-primary",
-      secondary: "btn-secondary",
-      "outline-accent": "btn-outline-accent",
-      ghost: "btn-ghost",
-    };
-
-    const sizeClasses = {
-      default: "gap-2 px-6 py-3",
-      sm: "gap-1.5 rounded-[8px] px-4 py-2 text-xs",
-      xs: "gap-1 rounded-[6px] px-3 py-1.5 text-xs",
-      icon: "size-10",
-    };
-
     return (
-      <button
+      <BaseButton
         ref={ref}
+        variant="ghost"
         className={cn(
-          baseClasses,
-          variantClasses[variant],
-          sizeClasses[size],
+          "font-extrabold",
+          neonVariantClasses[variant],
+          neonSizeClasses[size],
           fullWidth && "btn-primary--full",
           className
         )}
@@ -73,7 +72,7 @@ export const NeonButton = forwardRef<HTMLButtonElement, NeonButtonProps>(
           </svg>
         )}
         {children}
-      </button>
+      </BaseButton>
     );
   }
 );

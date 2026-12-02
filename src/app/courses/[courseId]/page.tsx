@@ -3,7 +3,6 @@
 import { useState, useMemo } from "react";
 import { useParams } from "next/navigation";
 import {
-  AppShell,
   NeonCard,
   NeonCardHeader,
   NeonCardTitle,
@@ -31,6 +30,7 @@ import { ETopic } from "@/types/topic";
 import { EDirection } from "@/types/direction";
 import { EProblemStatus, EStudentStatus } from "@/types/status";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { PlusIcon } from "lucide-react";
 
 const analyticsData = {
   completionOverTime: [
@@ -189,34 +189,8 @@ export default function CourseDetailPage() {
           </div>
           <div className="flex items-center gap-3 flex-wrap">
             <NeonButton variant="primary" size="default">
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                className="mr-1.5"
-              >
-                <path d="M12 5v14M5 12h14" />
-              </svg>
+              <PlusIcon className="font-bold" />
               Add Problem
-            </NeonButton>
-            <NeonButton variant="outline-accent" size="default">
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                className="mr-1.5"
-              >
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
-              Import
             </NeonButton>
             <NeonButton variant="ghost" size="icon" aria-label="More options">
               <svg
