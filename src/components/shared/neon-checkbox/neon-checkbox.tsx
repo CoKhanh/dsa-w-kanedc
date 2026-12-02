@@ -1,16 +1,16 @@
-"use client"
+"use client";
 
-import { forwardRef, InputHTMLAttributes } from "react"
-import { cn } from "@/lib/utils"
+import { forwardRef, InputHTMLAttributes } from "react";
+import { cn } from "@/lib/utils";
 
 export interface NeonCheckboxProps extends InputHTMLAttributes<HTMLInputElement> {
-  label?: string
-  description?: string
+  label?: string;
+  description?: string;
 }
 
 export const NeonCheckbox = forwardRef<HTMLInputElement, NeonCheckboxProps>(
   ({ className = "", label, description, id, ...props }, ref) => {
-    const checkboxId = id || label?.toLowerCase().replace(/\s+/g, "-")
+    const checkboxId = id || label?.toLowerCase().replace(/\s+/g, "-");
 
     return (
       <label className={`flex items-start gap-3 cursor-pointer ${className}`}>
@@ -26,12 +26,16 @@ export const NeonCheckbox = forwardRef<HTMLInputElement, NeonCheckboxProps>(
         </div>
         {(label || description) && (
           <div className="flex flex-col">
-            {label && <span className="body-text text-text-primary">{label}</span>}
-            {description && <span className="helper-text text-xs">{description}</span>}
+            {label && (
+              <span className="body-text text-text-primary">{label}</span>
+            )}
+            {description && (
+              <span className="helper-text text-xs">{description}</span>
+            )}
           </div>
         )}
       </label>
-    )
+    );
   }
-)
-NeonCheckbox.displayName = "NeonCheckbox"
+);
+NeonCheckbox.displayName = "NeonCheckbox";

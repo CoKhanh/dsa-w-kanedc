@@ -1,2 +1,2 @@
-export { NeonBadge, FilterPill } from "./neon-badge"
-export type { NeonBadgeProps } from "./neon-badge"
+export { NeonBadge, FilterPill } from "./neon-badge";
+export type { NeonBadgeProps } from "./neon-badge";
