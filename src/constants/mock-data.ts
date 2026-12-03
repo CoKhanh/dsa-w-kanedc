@@ -5,7 +5,7 @@ export const mockCourse = {
   name: "Data Structures & Algorithms",
   code: "CS101",
   term: "Fall 2025",
-  instructor: "Dr. Sarah Chen",
+  instructor: "Kane DC",
   description:
     "Comprehensive introduction to fundamental data structures and algorithms. Covers arrays, linked lists, stacks, queues, trees, graphs, sorting, searching, and algorithmic complexity analysis.",
   stats: {
