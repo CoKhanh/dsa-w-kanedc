@@ -8,15 +8,12 @@ export default function CourseHeaderCard() {
     <NeonCard variant="elevated" padding="default">
       <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
         <div className="flex-1">
-          <div className="flex items-center gap-3 mb-4">
-            <span className="text-body text-text-muted font-mono">
+          <div className="flex items-center gap-4 mb-2">
+            <span className="bg-recessed text-body text-accent-green rounded-[4px] px-2 py-1 border border-accent-green font-mono">
               {mockCourse.code}
             </span>
-            <span className="px-2 py-1 text-[11px] font-medium uppercase tracking-[0.05em] rounded-[4px] bg-recessed text-text-secondary">
-              {mockCourse.term}
-            </span>
+            <span className="page-title">{mockCourse.name}</span>
           </div>
-          <h2 className="page-title mb-2">{mockCourse.name}</h2>
           <p className="body-text text-text-secondary max-w-2xl">
             {mockCourse.description}
           </p>

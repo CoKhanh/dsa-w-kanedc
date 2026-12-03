@@ -1,59 +1,57 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
 import { forwardRef, HTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export interface NeonTabsProps extends Omit<
   HTMLAttributes<HTMLDivElement>,
   "onChange"
 > {
   tabs: { id: string; label: string; icon?: React.ReactNode; count?: number }[];
-  defaultTab?: string;
-  onChange?: (tabId: string) => void;
+  value?: string;
+  defaultValue?: string;
+  onValueChange?: (tabId: string) => void;
 }
 
 export const NeonTabs = forwardRef<HTMLDivElement, NeonTabsProps>(
-  ({ className = "", tabs, defaultTab, onChange, children, ...props }, ref) => {
-    const [activeTab, setActiveTab] = useState(defaultTab || tabs[0]?.id || "");
-    const tabsRef = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-      if (defaultTab && !activeTab) {
-        setActiveTab(defaultTab);
-      }
-    }, [defaultTab, activeTab]);
-
-    const handleTabClick = (tabId: string) => {
-      setActiveTab(tabId);
-      onChange?.(tabId);
-    };
-
-    const activeTabData = tabs.find((t) => t.id === activeTab);
-
+  (
+    {
+      className = "",
+      tabs,
+      value,
+      defaultValue,
+      onValueChange,
+      children,
+      ...props
+    },
+    ref
+  ) => {
     return (
-      <div ref={ref} className={cn("w-full", className)} {...props}>
-        <div
-          ref={tabsRef}
+      <Tabs
+        ref={ref}
+        value={value}
+        defaultValue={defaultValue ?? tabs[0]?.id ?? ""}
+        onValueChange={onValueChange}
+        className={cn("w-full flex-col", className)}
+        {...props}
+      >
+        <TabsList
           className="flex gap-2 overflow-x-auto pb-2 scrollbar-thin"
-          role="tablist"
           aria-label="Tabs"
         >
           {tabs.map((tab) => (
-            <button
+            <TabsTrigger
               key={tab.id}
-              type="button"
-              role="tab"
-              aria-selected={activeTab === tab.id}
-              aria-controls={`${tab.id}-panel`}
+              value={tab.id}
               id={`${tab.id}-trigger`}
+              aria-controls={`${tab.id}-panel`}
               className={cn(
                 "flex items-center gap-2 px-4 py-2.5 rounded-[8px] font-sans font-medium text-sm uppercase tracking-[0.03em] transition-all duration-150 whitespace-nowrap",
-                activeTab === tab.id
+                value === tab.id
                   ? "tab-active"
                   : "text-text-muted hover:text-text-primary hover:bg-elevated"
               )}
-              onClick={() => handleTabClick(tab.id)}
             >
               {tab.icon && <span className="flex-shrink-0">{tab.icon}</span>}
               {tab.label}
@@ -61,7 +59,7 @@ export const NeonTabs = forwardRef<HTMLDivElement, NeonTabsProps>(
                 <span
                   className={cn(
                     "flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-[4px] text-[10px] font-bold",
-                    activeTab === tab.id
+                    value === tab.id
                       ? "bg-canvas-border text-neon-green"
                       : "bg-recessed text-text-muted"
                   )}
@@ -69,18 +67,11 @@ export const NeonTabs = forwardRef<HTMLDivElement, NeonTabsProps>(
                   {tab.count}
                 </span>
               )}
-            </button>
+            </TabsTrigger>
           ))}
-        </div>
-        <div
-          className="mt-4"
-          role="tabpanel"
-          id={`${activeTab}-panel`}
-          aria-labelledby={`${activeTab}-trigger`}
-        >
-          {children || activeTabData?.id}
-        </div>
-      </div>
+        </TabsList>
+        {children}
+      </Tabs>
     );
   }
 );

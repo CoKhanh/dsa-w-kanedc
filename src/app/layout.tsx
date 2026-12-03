@@ -36,8 +36,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             headerProps={{
               courseCode: mockCourse.code,
               user: {
-                email: "instructor@university.edu",
-                name: "Dr. Sarah Chen",
+                email: "dsaguru@gmail.com",
+                name: "Kane DC",
               },
             }}
           >
