@@ -111,7 +111,7 @@ NeonXxx.displayName = "NeonXxx";
 ### Base UI delegation — varies by component
 | Component | Delegates to | Import from |
 |-----------|-------------|-------------|
-| `NeonCard` | none (plain `<div>`) | — |
+| `NeonCard` | `@/components/ui/card` (`Card`, `CardHeader`, etc.) | `@/components/ui/card` |
 | `NeonButton` | `@/components/ui/button` (`BaseButton`) | `@/components/ui/button` |
 | `NeonTabs` | `@/components/ui/tabs` (`Tabs`, `TabsList`, `TabsTrigger`) | `@/components/ui/tabs` |
 
@@ -359,16 +359,19 @@ import { cn } from "@/lib/utils";
 
 ## 12. If Asked to Refactor `NeonCard` (Example)
 
-Follow the universal Neon pattern (section 2):
+Follow the universal Neon pattern (section 2), delegating to shadcn `Card` from `@/components/ui/card`:
 
 1. Keep `"use client"`, `forwardRef<HTMLDivElement, NeonCardProps>`, `className = ""`, `...props` spread, `displayName`.
-2. Keep variant/padding object class maps.
-3. Keep sub-components (`NeonCardHeader`, `NeonCardTitle`, `NeonCardDescription`, `NeonCardContent`, `NeonCardFooter`) in the same file, each with `forwardRef` and `displayName`.
-4. Props: `HTMLAttributes<HTMLDivElement>` + `variant?` + `padding?` (no `onChange` omit needed).
-5. Prefer `cn()` over template literals when refactoring class merging.
-6. Do NOT import `@base-ui/react` — `NeonCard` is a plain div, no base UI delegation.
-7. Export from `src/components/shared/index.ts` via `export * from "./neon-card";`.
-8. Run `bunx tsc --noEmit` and `bunx eslint` after changes.
+2. Import `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter` from `@/components/ui/card` (NOT `@base-ui/react`).
+3. Delegate root element to shadcn `<BaseCard size={size} className={cn(...)} {...props}>`.
+4. Delegate each sub-component (`NeonCardHeader` → `BaseCardHeader`, etc.) to its shadcn counterpart.
+5. Keep variant/padding object class maps (`surface-card`, `surface-card-elevated`, `warning-callout`, `p-6`, `px-4 py-3`, `none`).
+6. Add `size?: "default" | "sm"` prop and pass it to `<BaseCard size={size}>`.
+7. Props: `HTMLAttributes<HTMLDivElement>` + `variant?` + `padding?` + `size?` (no `onChange` omit needed).
+8. Prefer `cn()` over template literals when merging classes.
+9. Export from `src/components/shared/index.ts` via `export * from "./neon-card";`.
+10. Run `bunx tsc --noEmit` and `bunx eslint` after changes.
+11. **Watch for shadcn default styling that conflicts** — shadcn `Card` includes `ring-1 ring-foreground/10` which adds an extra ring/border. If your Neon component previously had no ring, add `ring-0` to neutralize it before your custom classes (which come later in `cn()` and override shadcn defaults).
 
 ---
 
