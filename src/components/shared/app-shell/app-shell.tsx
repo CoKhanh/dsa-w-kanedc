@@ -14,14 +14,18 @@ export interface AppShellProps {
 
 export function AppShell({ children, headerProps }: AppShellProps) {
   return (
-    <div className="relative min-h-screen canvas-grid">
+    <div className="relative min-h-screen">
+      <div
+        className="fixed inset-0 canvas-grid pointer-events-none z-0"
+        aria-hidden="true"
+      />
       <AppSidebar />
       <AppHeader {...headerProps} />
       <main
-        className="pt-24 pl-[88px] pr-4 pb-4 lg:pr-8 lg:pb-8"
+        className="pt-24 pl-[88px] pr-4 pb-4 relative z-10"
         style={{ marginLeft: "0" }}
       >
-        <div className="max-w-[1600px] mx-auto">{children}</div>
+        <div className="w-full lg:max-w-[1600px] lg:mx-auto">{children}</div>
       </main>
     </div>
   );

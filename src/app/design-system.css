@@ -22,6 +22,7 @@
       linear-gradient(var(--color-canvas-grid) 1px, transparent 1px),
       linear-gradient(90deg, var(--color-canvas-grid) 1px, transparent 1px);
     background-size: 28px 28px;
+    background-attachment: fixed;
   }
 
   ::selection {
@@ -428,10 +429,11 @@
 
   .page-title {
     font-family: var(--font-sans);
-    font-size: 26px;
-    font-weight: 700;
+    font-size: 28px;
+    font-weight: 800;
     letter-spacing: -0.02em;
     color: var(--color-text-primary);
+    text-transform: uppercase;
   }
 
   .status-pill {
@@ -566,7 +568,29 @@
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  .text-holo-badge {
+    text-shadow:
+      0 0 14px rgba(74, 222, 128, 0.5),
+      0 0 4px rgba(74, 222, 128, 0.3);
+    animation: holo-pulse 2s ease-in-out infinite;
+  }
+  .border-holo-badge {
+    box-shadow:
+      0 0 14px rgba(74, 222, 128, 0.5),
+      0 0 4px rgba(74, 222, 128, 0.3);
+  }
+}
+
+@keyframes holo-pulse {
+  0%, 100% {
+    text-shadow:
+      0 0 14px rgba(74, 222, 128, 0.5),
+      0 0 4px rgba(74, 222, 128, 0.3);
+  }
+  50% {
+    text-shadow:
+      0 0 28px rgba(74, 222, 128, 0.9),
+      0 0 10px rgba(74, 222, 128, 0.6),
+      0 0 2px rgba(74, 222, 128, 1);
   }
 }
