@@ -25,6 +25,7 @@
   "Sidebar": {
     "Dashboard": "Bảng điều khiển",
     "Courses": "Khóa học",
+    "Problems": "Vấn đề",
     "Calendar": "Lịch",
     "People": "Người dùng",
     "Settings": "Cài đặt",
@@ -35,5 +36,26 @@
     "profile": "Hồ sơ",
     "settings": "Cài đặt",
     "signOut": "Đăng xuất"
+  },
+  "ProblemBank": {
+    "title": "Ngân hàng bài tập chung",
+    "role": "Giảng viên",
+    "createProblem": "Tạo bài tập",
+    "searchLabel": "Tìm kiếm bài tập",
+    "searchPlaceholder": "Tìm theo tên, ID hoặc thẻ...",
+    "courseFilterLabel": "Lọc theo khóa học",
+    "allCourses": "Tất cả khóa học",
+    "columns": {
+      "id": "ID",
+      "title": "Tên bài tập",
+      "tags": "Chủ đề",
+      "difficulty": "Độ khó",
+      "points": "Điểm",
+      "action": "Thao tác"
+    },
+    "points": "{count} điểm",
+    "addToCourse": "Thêm vào khóa học",
+    "addToCourseLabel": "Thêm {title} vào khóa học",
+    "empty": "Không có bài tập nào khớp với bộ lọc."
   }
 }

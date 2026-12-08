@@ -32,9 +32,9 @@ export interface NeonSliderProps
  * define, so the Neon tokens are applied to its `data-slot` parts.
  */
 const neonSliderClasses = cn(
-  "[&_[data-slot=slider-track]]:bg-border-default",
-  "[&_[data-slot=slider-range]]:bg-accent-green",
-  "[&_[data-slot=slider-thumb]]:size-3.5 [&_[data-slot=slider-thumb]]:border-accent-green [&_[data-slot=slider-thumb]]:bg-accent-green [&_[data-slot=slider-thumb]]:ring-accent-green-tint"
+  "[&_[data-slot=slider-track]]:bg-slider-track [&_[data-slot=slider-track][data-horizontal]]:h-[5px]",
+  "[&_[data-slot=slider-range]]:bg-slider-fill",
+  "[&_[data-slot=slider-thumb]]:size-3.5 [&_[data-slot=slider-thumb]]:border-slider-fill [&_[data-slot=slider-thumb]]:bg-slider-fill [&_[data-slot=slider-thumb]]:ring-accent-green-tint"
 );
 
 const formatValue = (value: BaseSliderProps["value"]) =>

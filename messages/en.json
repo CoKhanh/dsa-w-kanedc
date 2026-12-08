@@ -25,6 +25,7 @@
   "Sidebar": {
     "Dashboard": "Dashboard",
     "Courses": "Courses",
+    "Problems": "Problems",
     "Calendar": "Calendar",
     "People": "People",
     "Settings": "Settings",
@@ -35,5 +36,26 @@
     "profile": "Profile",
     "settings": "Settings",
     "signOut": "Sign Out"
+  },
+  "ProblemBank": {
+    "title": "Global Problem Bank",
+    "role": "Instructor",
+    "createProblem": "Create Problem",
+    "searchLabel": "Search problems",
+    "searchPlaceholder": "Search by name, ID or tags...",
+    "courseFilterLabel": "Filter by course",
+    "allCourses": "All Courses",
+    "columns": {
+      "id": "ID",
+      "title": "Problem Title",
+      "tags": "Topic Tags",
+      "difficulty": "Difficulty",
+      "points": "Points",
+      "action": "Action"
+    },
+    "points": "{count} pts",
+    "addToCourse": "Add to Course",
+    "addToCourseLabel": "Add {title} to a course",
+    "empty": "No problems match your filters."
   }
 }

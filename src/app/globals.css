@@ -11,6 +11,11 @@
   --color-border-default: #222624;
   --color-border-input: #2C322F;
   --color-border-hover: #3A403D;
+  --color-table-divider: #1C201E;
+  --color-slider-track: #383E3B;
+  --color-slider-fill: #4ADE80;
+  --color-checkbox-unchecked-border: #4B524E;
+  --color-checkbox-checked: #4ADE80;
   --color-accent-green: #4ADE80;
   --color-accent-green-tint: rgba(74, 222, 128, 0.12);
   --color-accent-magenta: #EC7BF5;

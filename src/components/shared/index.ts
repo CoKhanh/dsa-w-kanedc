@@ -1,6 +1,7 @@
 export * from "./app-shell";
 export * from "./app-sidebar";
 export * from "./app-header";
+export * from "./app-page-header";
 export * from "./neon-button";
 export * from "./neon-card";
 export * from "./neon-input";

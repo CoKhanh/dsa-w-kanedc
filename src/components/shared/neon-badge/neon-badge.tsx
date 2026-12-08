@@ -45,7 +45,20 @@ const removeIconClasses =
 /* -------------------------------------------------------------------------- */
 
 export interface NeonBadgeProps extends BaseBadgeProps, NeonRemovableProps {
-  variant?: "easy" | "medium" | "hard" | "filter" | "default";
+  /**
+   * - `easy` / `medium` / `hard`: semantic difficulty badges.
+   * - `accent`: green status/role badge (e.g. `INSTRUCTOR`).
+   * - `tag`: small neutral topic tag, keeps its casing (e.g. `Strings`).
+   * - `filter`: pill-shaped filter chip.
+   */
+  variant?:
+    | "easy"
+    | "medium"
+    | "hard"
+    | "accent"
+    | "tag"
+    | "filter"
+    | "default";
   /** Only used by the `filter` variant. */
   active?: boolean;
 }
@@ -70,6 +83,14 @@ export const NeonBadge = forwardRef<HTMLSpanElement, NeonBadgeProps>(
         "bg-semantic-medium-tint text-semantic-medium"
       ),
       hard: cn(neonBadgeBaseClasses, "bg-semantic-hard-tint text-semantic-hard"),
+      accent: cn(
+        neonBadgeBaseClasses,
+        "bg-accent-green-tint font-medium text-accent-green"
+      ),
+      tag: cn(
+        neonBadgeBaseClasses,
+        "bg-border-default px-1.5 py-0.5 font-medium tracking-normal text-text-secondary normal-case"
+      ),
       filter: cn(neonPillBaseClasses, "font-medium"),
       default: cn(neonBadgeBaseClasses, "bg-transparent text-text-primary"),
     };

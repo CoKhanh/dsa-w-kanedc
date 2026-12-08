@@ -1,3 +1,4 @@
+import { EDifficulty } from "@/types/difficulty";
 import { EStudentStatus } from "@/types/status";
 
 export const mockCourse = {
@@ -208,5 +209,74 @@ export const mockStudents = [
     avgScore: 68,
     lastActive: "2m ago",
     status: EStudentStatus.OFFLINE,
+  },
+];
+
+export const mockCourseCodes = ["DSA-204", "ALG-101", "SYS-302", "MATH-440"];
+
+export const mockBankProblems = [
+  {
+    id: 42,
+    title: "Longest Common Subsequence",
+    tags: ["DP", "Strings"],
+    difficulty: EDifficulty.MEDIUM,
+    points: 250,
+    courses: ["DSA-204", "ALG-101"],
+  },
+  {
+    id: 108,
+    title: "Dijkstra's Shortest Path",
+    tags: ["Graphs", "Greedy"],
+    difficulty: EDifficulty.HARD,
+    points: 500,
+    courses: ["ALG-101", "SYS-302"],
+  },
+  {
+    id: 14,
+    title: "Valid Parentheses",
+    tags: ["Stacks", "Basics"],
+    difficulty: EDifficulty.EASY,
+    points: 100,
+    courses: ["DSA-204"],
+  },
+  {
+    id: 256,
+    title: "LRU Cache Implementation",
+    tags: ["Hashing", "LL"],
+    difficulty: EDifficulty.HARD,
+    points: 450,
+    courses: ["DSA-204", "SYS-302"],
+  },
+  {
+    id: 89,
+    title: "Merge Intervals",
+    tags: ["Arrays", "Sorting"],
+    difficulty: EDifficulty.MEDIUM,
+    points: 200,
+    courses: ["ALG-101"],
+  },
+  {
+    id: 112,
+    title: "Binary Tree Zigzag Traversal",
+    tags: ["Trees", "BFS"],
+    difficulty: EDifficulty.MEDIUM,
+    points: 300,
+    courses: ["DSA-204"],
+  },
+  {
+    id: 5,
+    title: "Bitwise XOR Range",
+    tags: ["Math", "Bitmask"],
+    difficulty: EDifficulty.HARD,
+    points: 600,
+    courses: ["MATH-440"],
+  },
+  {
+    id: 33,
+    title: "Binary Search Rotated Array",
+    tags: ["Search"],
+    difficulty: EDifficulty.EASY,
+    points: 150,
+    courses: ["ALG-101", "MATH-440"],
   },
 ];
