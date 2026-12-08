@@ -22,7 +22,7 @@ export interface NeonCheckboxProps
 }
 
 /**
- * shadcn's checked/border colours use `primary`/`input` tokens this theme
+ * shadcn's checked/border colors use `primary`/`input` tokens this theme
  * doesn't define, so the Neon tokens are applied explicitly.
  */
 const neonCheckboxClasses =
