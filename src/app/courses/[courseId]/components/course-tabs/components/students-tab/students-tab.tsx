@@ -105,7 +105,7 @@ export default function StudentsTab() {
               <NeonCheckbox
                 label="Active only"
                 checked={showOnlyActive}
-                onChange={(e) => setShowOnlyActive(e.target.checked)}
+                onCheckedChange={setShowOnlyActive}
               />
             </div>
           </div>
