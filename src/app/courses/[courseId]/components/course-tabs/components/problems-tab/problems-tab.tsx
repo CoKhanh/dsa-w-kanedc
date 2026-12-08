@@ -113,74 +113,66 @@ export default function ProblemsTab() {
               }
               className="flex-1 max-w-md"
             />
-            <div className="flex items-center gap-2 flex-wrap">
-              <div className="flex items-center gap-2">
-                {allDifficulties.map((diff) => (
-                  <FilterPill
-                    key={diff}
-                    active={difficultyFilter.includes(diff)}
-                    onClick={() =>
-                      setDifficultyFilter((prev) =>
-                        prev.includes(diff)
-                          ? prev.filter((d) => d !== diff)
-                          : [...prev, diff]
-                      )
-                    }
-                    className={cn(
-                      "capitalize",
-                      diff === EDifficulty.EASY &&
-                        "bg-[var(--semantic-soft)]/10 text-[var(--semantic-soft)]",
-                      diff === EDifficulty.MEDIUM &&
-                        "bg-[var(--warning-soft)]/10 text-[var(--warning-soft)]",
-                      diff === EDifficulty.HARD &&
-                        "bg-[var(--semantic-hard)]/10 text-[var(--semantic-hard)]"
-                    )}
-                  >
-                    {diff}
-                  </FilterPill>
-                ))}
-              </div>
-              <NeonSelect
-                placeholder="All Topics"
-                options={allTopics.map((t) => ({ value: t, label: t }))}
-                value={topicFilter.join(",")}
-                onChange={(e) => {
-                  const values = e.target.value
-                    ? e.target.value.split(",")
-                    : [];
-                  setTopicFilter(values);
-                }}
-                className="w-[160px]"
-              />
-              <NeonSelect
-                placeholder="All Status"
-                options={allStatuses.map((s) => ({
-                  value: s,
-                  label: s.replace("-", " "),
-                }))}
-                value={statusFilter.join(",")}
-                onChange={(e) => {
-                  const values = e.target.value
-                    ? e.target.value.split(",")
-                    : [];
-                  setStatusFilter(values);
-                }}
-                className="w-[140px]"
-              />
-              {activeFiltersCount > 0 && (
-                <NeonButton
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => {
-                    setDifficultyFilter([]);
-                    setTopicFilter([]);
-                    setStatusFilter([]);
-                  }}
+            <NeonSelect
+              placeholder="All Topics"
+              clearable
+              options={allTopics.map((t) => ({ value: t, label: t }))}
+              value={topicFilter.join(",")}
+              onValueChange={(value) =>
+                setTopicFilter(value ? value.split(",") : [])
+              }
+            />
+            <NeonSelect
+              placeholder="All Status"
+              clearable
+              options={allStatuses.map((s) => ({
+                value: s,
+                label: s.replace("-", " "),
+              }))}
+              value={statusFilter.join(",")}
+              onValueChange={(value) =>
+                setStatusFilter(value ? value.split(",") : [])
+              }
+            />
+            <div className="flex items-center gap-2">
+              {allDifficulties.map((diff) => (
+                <FilterPill
+                  key={diff}
+                  active={difficultyFilter.includes(diff)}
+                  onClick={() =>
+                    setDifficultyFilter((prev) =>
+                      prev.includes(diff)
+                        ? prev.filter((d) => d !== diff)
+                        : [...prev, diff]
+                    )
+                  }
+                  className={cn(
+                    "capitalize",
+                    diff === EDifficulty.EASY &&
+                      "bg-[var(--semantic-soft)]/10 text-[var(--semantic-soft)]",
+                    diff === EDifficulty.MEDIUM &&
+                      "bg-[var(--warning-soft)]/10 text-[var(--warning-soft)]",
+                    diff === EDifficulty.HARD &&
+                      "bg-[var(--semantic-hard)]/10 text-[var(--semantic-hard)]"
+                  )}
                 >
-                  Clear filters ({activeFiltersCount})
-                </NeonButton>
-              )}
+                  {diff}
+                </FilterPill>
+              ))}
             </div>
+            {activeFiltersCount > 0 && (
+              <NeonButton
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setDifficultyFilter([]);
+                  setTopicFilter([]);
+                  setStatusFilter([]);
+                }}
+              >
+                Clear filters ({activeFiltersCount})
+              </NeonButton>
+            )}
           </div>
         </NeonCard>
 

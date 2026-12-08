@@ -1,38 +1,48 @@
 "use client";
 
-import { forwardRef, InputHTMLAttributes } from "react";
+import { ComponentPropsWithoutRef, CSSProperties, forwardRef } from "react";
 import { cn } from "@/lib/utils";
+import { Checkbox as BaseCheckbox } from "@/components/ui/checkbox";
 
-export interface NeonCheckboxProps extends InputHTMLAttributes<HTMLInputElement> {
+/**
+ * Props shared with shadcn `Checkbox` (Base UI): `checked`, `defaultChecked`,
+ * `onCheckedChange`, `disabled`, `name`, `required`, `indeterminate`, ….
+ * `className`/`style` are narrowed to plain values (Base UI also allows state
+ * callbacks) and style the wrapping <label>, as before.
+ */
+export interface NeonCheckboxProps
+  extends Omit<
+    ComponentPropsWithoutRef<typeof BaseCheckbox>,
+    "className" | "style"
+  > {
+  className?: string;
+  style?: CSSProperties;
   label?: string;
   description?: string;
 }
 
-export const NeonCheckbox = forwardRef<HTMLInputElement, NeonCheckboxProps>(
-  ({ className = "", label, description, id, ...props }, ref) => {
-    const checkboxId = id || label?.toLowerCase().replace(/\s+/g, "-");
+/**
+ * shadcn's checked/border colors use `primary`/`input` tokens this theme
+ * doesn't define, so the Neon tokens are applied explicitly.
+ */
+const neonCheckboxClasses =
+  "mt-0.5 rounded-checkbox border-border-input bg-transparent text-canvas-bg focus-visible:border-accent-green focus-visible:ring-accent-green-tint data-checked:border-accent-green data-checked:bg-accent-green";
 
+export const NeonCheckbox = forwardRef<HTMLElement, NeonCheckboxProps>(
+  ({ className = "", style, label, description, ...props }, ref) => {
     return (
-      <label className={`flex items-start gap-3 cursor-pointer ${className}`}>
-        <div className="relative flex-shrink-0 mt-0.5">
-          <input
-            ref={ref}
-            type="checkbox"
-            id={checkboxId}
-            className="checkbox-input sr-only"
-            {...props}
-          />
-          <div className="checkbox-box" aria-hidden="true" />
-        </div>
+      <label
+        className={cn("flex cursor-pointer items-start gap-3", className)}
+        style={style}
+      >
+        <BaseCheckbox ref={ref} className={neonCheckboxClasses} {...props} />
         {(label || description) && (
-          <div className="flex flex-col">
-            {label && (
-              <span className="body-text text-text-primary">{label}</span>
-            )}
+          <span className="flex flex-col">
+            {label && <span className="body-text">{label}</span>}
             {description && (
               <span className="helper-text text-xs">{description}</span>
             )}
-          </div>
+          </span>
         )}
       </label>
     );

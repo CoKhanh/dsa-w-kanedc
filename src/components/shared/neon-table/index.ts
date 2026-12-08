@@ -6,5 +6,15 @@ export {
   NeonTableHead,
   NeonTableCell,
   NeonTableFooter,
+  NeonTableCaption,
 } from "./neon-table";
-export type { NeonTableProps } from "./neon-table";
+export type {
+  NeonTableProps,
+  NeonTableHeaderProps,
+  NeonTableBodyProps,
+  NeonTableRowProps,
+  NeonTableHeadProps,
+  NeonTableCellProps,
+  NeonTableFooterProps,
+  NeonTableCaptionProps,
+} from "./neon-table";
