@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, Ref } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
@@ -17,9 +17,19 @@ export interface AppHeaderProps {
   actions?: React.ReactNode;
   user?: { email: string; name?: string; avatarUrl?: string };
   courseCode?: string;
+  /** Set by `AppShell`: where `AppPageHeader` renders a page's title/badge. */
+  titleSlotRef?: Ref<HTMLDivElement>;
+  /** Set by `AppShell`: where `AppPageHeader` renders a page's actions. */
+  actionsSlotRef?: Ref<HTMLDivElement>;
 }
 
-export function AppHeader({ actions, user, courseCode }: AppHeaderProps) {
+export function AppHeader({
+  actions,
+  user,
+  courseCode,
+  titleSlotRef,
+  actionsSlotRef,
+}: AppHeaderProps) {
   const pathname = usePathname();
   const router = useRouter();
   const t = useTranslations("Header");
@@ -45,7 +55,12 @@ export function AppHeader({ actions, user, courseCode }: AppHeaderProps) {
       role="banner"
     >
       <div className="flex items-center gap-4">
-        <Breadcrumb className="text-text-secondary font-mono">
+        {/* Page title slot; while empty, the breadcrumb below is shown. */}
+        <div
+          ref={titleSlotRef}
+          className="peer flex items-center gap-4 empty:hidden"
+        />
+        <Breadcrumb className="hidden text-text-secondary font-mono peer-empty:block">
           <BreadcrumbList>
             <BreadcrumbItem>
               <BreadcrumbLink render={<a href="#">Courses</a>} />
@@ -65,6 +80,10 @@ export function AppHeader({ actions, user, courseCode }: AppHeaderProps) {
       </div>
 
       <div className="flex items-center gap-4">
+        <div
+          ref={actionsSlotRef}
+          className="flex items-center gap-4 empty:hidden"
+        />
         {actions}
 
         {user && (
@@ -76,13 +95,13 @@ export function AppHeader({ actions, user, courseCode }: AppHeaderProps) {
               aria-expanded={userMenuOpen}
               aria-haspopup="true"
             >
-              <Avatar>
-                <AvatarImage src="https://github.com/shadcn.png" />
-                <AvatarFallback>CN</AvatarFallback>
-              </Avatar>
               <span className="hidden sm:block body-text text-text-secondary max-w-[160px] truncate">
                 {user.email}
               </span>
+              <Avatar aria-hidden="true">
+                {user.avatarUrl && <AvatarImage src={user.avatarUrl} alt="" />}
+                <AvatarFallback className="bg-linear-to-br from-accent-green to-accent-magenta" />
+              </Avatar>
               <svg
                 width="16"
                 height="16"

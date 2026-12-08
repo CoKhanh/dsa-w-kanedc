@@ -16,9 +16,14 @@ import {
 /*
  * `.data-table` lives in `@layer components`, so shadcn's utilities (h-10,
  * px-2, p-2, bg-muted/50, …) would override it. The Neon table look is
- * expressed as utilities so it wins the `cn()` merge. shadcn's `border-b`
- * dividers pick up the global `border-border-default` color.
+ * expressed as utilities so it wins the `cn()` merge.
+ *
+ * Spec: horizontal `table-divider` lines, 56px body rows, `elevated` row
+ * hover, `selected-row` selection, 24px padding on the outer columns.
  */
+
+/** Outer columns get 24px so content lines up with card padding. */
+const edgeCellClasses = "px-4 first:pl-6 last:pr-6";
 
 /* --------------------------------- Table ---------------------------------- */
 
@@ -45,7 +50,11 @@ export const NeonTableHeader = forwardRef<
   HTMLTableSectionElement,
   NeonTableHeaderProps
 >(({ className = "", ...props }, ref) => (
-  <BaseTableHeader ref={ref} className={className} {...props} />
+  <BaseTableHeader
+    ref={ref}
+    className={cn("[&_tr]:border-table-divider", className)}
+    {...props}
+  />
 ));
 NeonTableHeader.displayName = "NeonTableHeader";
 
@@ -59,7 +68,10 @@ export const NeonTableBody = forwardRef<
 >(({ className = "", ...props }, ref) => (
   <BaseTableBody
     ref={ref}
-    className={cn("[&>tr]:h-14", className)}
+    className={cn(
+      "[&>tr]:h-14 [&>tr]:border-table-divider [&>tr:hover]:bg-elevated",
+      className
+    )}
     {...props}
   />
 ));
@@ -82,8 +94,8 @@ export const NeonTableRow = forwardRef<HTMLTableRowElement, NeonTableRowProps>(
       ref={ref}
       data-state={selected ? "selected" : undefined}
       className={cn(
-        "duration-150 hover:bg-transparent data-[state=selected]:bg-recessed",
-        clickable && "cursor-pointer hover:bg-recessed",
+        "duration-150 hover:bg-transparent data-[state=selected]:bg-selected-row",
+        clickable && "cursor-pointer",
         className
       )}
       {...props}
@@ -101,7 +113,8 @@ export const NeonTableHead = forwardRef<HTMLTableCellElement, NeonTableHeadProps
     <BaseTableHead
       ref={ref}
       className={cn(
-        "h-auto px-4 py-3 font-sans text-[11px] font-medium tracking-[0.08em] text-text-muted uppercase",
+        edgeCellClasses,
+        "h-auto py-3 font-sans text-[11px] font-semibold tracking-[0.06em] text-text-secondary uppercase",
         className
       )}
       {...props}
@@ -118,7 +131,7 @@ export const NeonTableCell = forwardRef<HTMLTableCellElement, NeonTableCellProps
   ({ className = "", ...props }, ref) => (
     <BaseTableCell
       ref={ref}
-      className={cn("px-4 py-3 text-text-primary", className)}
+      className={cn(edgeCellClasses, "py-3 text-text-primary", className)}
       {...props}
     />
   )
@@ -137,7 +150,7 @@ export const NeonTableFooter = forwardRef<
 >(({ className = "", ...props }, ref) => (
   <BaseTableFooter
     ref={ref}
-    className={cn("bg-transparent", className)}
+    className={cn("border-table-divider bg-transparent", className)}
     {...props}
   />
 ));

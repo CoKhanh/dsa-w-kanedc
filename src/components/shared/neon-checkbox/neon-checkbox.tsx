@@ -26,7 +26,7 @@ export interface NeonCheckboxProps
  * doesn't define, so the Neon tokens are applied explicitly.
  */
 const neonCheckboxClasses =
-  "mt-0.5 rounded-checkbox border-border-input bg-transparent text-canvas-bg focus-visible:border-accent-green focus-visible:ring-accent-green-tint data-checked:border-accent-green data-checked:bg-accent-green";
+  "mt-0.5 rounded-checkbox border-checkbox-unchecked-border bg-transparent text-canvas-bg focus-visible:border-accent-green focus-visible:ring-accent-green-tint data-checked:border-checkbox-checked data-checked:bg-checkbox-checked";
 
 export const NeonCheckbox = forwardRef<HTMLElement, NeonCheckboxProps>(
   ({ className = "", style, label, description, ...props }, ref) => {

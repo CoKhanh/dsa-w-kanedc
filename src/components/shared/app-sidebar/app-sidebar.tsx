@@ -6,7 +6,8 @@ import { useTranslations } from "next-intl";
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: HomeIcon },
-  { href: "/courses", label: "Courses", icon: Code2Icon },
+  { href: "/problems", label: "Problems", icon: Code2Icon },
+  // { href: "/courses", label: "Courses", icon: Code2Icon },
   { href: "/calendar", label: "Calendar", icon: CalendarIcon },
   { href: "/people", label: "People", icon: UsersIcon },
   { href: "/settings", label: "Settings", icon: SettingsIcon },

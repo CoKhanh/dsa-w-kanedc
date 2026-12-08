@@ -11,11 +11,18 @@ export interface NeonButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>
   fullWidth?: boolean;
 }
 
+/**
+ * `.btn-*` live in `@layer components`, so shadcn's `border-transparent` and
+ * ghost `hover:bg-muted` (an undefined token here) would override them. The
+ * border/hover colors are restated as utilities so they win the merge.
+ */
 const neonVariantClasses = {
-  primary: "btn-primary",
-  secondary: "btn-secondary",
-  "outline-accent": "btn-outline-accent",
-  ghost: "btn-ghost",
+  primary: "btn-primary bg-accent-magenta hover:bg-accent-magenta",
+  secondary:
+    "btn-secondary border-border-hover hover:border-accent-green hover:bg-elevated hover:text-text-primary",
+  "outline-accent":
+    "btn-outline-accent border-accent-magenta text-accent-magenta hover:bg-accent-magenta-tint hover:text-accent-magenta",
+  ghost: "btn-ghost hover:bg-elevated hover:text-text-primary",
 };
 
 const neonSizeClasses = {
