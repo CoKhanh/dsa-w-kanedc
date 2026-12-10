@@ -57,5 +57,52 @@
     "addToCourse": "Add to Course",
     "addToCourseLabel": "Add {title} to a course",
     "empty": "No problems match your filters."
+  },
+  "ProblemWorkspace": {
+    "problemCode": "Problem_{id}",
+    "notFoundTitle": "Problem not found",
+    "testCases": "Test Cases",
+    "testCaseInput": "Input: {input}",
+    "testCaseStatus": {
+      "pass": "Pass",
+      "fail": "Fail",
+      "pending": "Pending"
+    },
+    "language": "Language",
+    "runCode": "Run Code",
+    "reRun": "Re-run",
+    "editorLoading": "Loading editor…",
+    "console": {
+      "title": "Execution Console",
+      "errors": "{count, plural, one {# error} other {# errors}}",
+      "allPassed": "All passed",
+      "running": "Running test cases...",
+      "passed": "Test Case {id} Passed",
+      "failed": "Test Case {id} Failed: {input}",
+      "expected": "Expected:",
+      "received": "Received:",
+      "runtime": "Runtime:",
+      "memory": "Memory:",
+      "finished": "Finished:",
+      "runtimeValue": "{value}ms",
+      "memoryValue": "{value}MB"
+    },
+    "assessments": {
+      "title": "Assessments",
+      "status": {
+        "open": "Open",
+        "locked": "Locked"
+      },
+      "due": "Due: {date}",
+      "overdue": "Overdue by {days, plural, one {# day} other {# days}}",
+      "createNew": "Create New"
+    },
+    "schedule": {
+      "title": "Schedule",
+      "calendarLabel": "This month",
+      "eventsLabel": "Upcoming events",
+      "event": "{time} - {title}",
+      "hasEvents": "has events"
+    }
   }
 }

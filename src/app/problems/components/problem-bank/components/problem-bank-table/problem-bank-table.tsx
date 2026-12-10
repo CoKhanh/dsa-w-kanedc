@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import {
   NeonBadge,
@@ -56,12 +57,19 @@ export default function ProblemBankTable({ problems }: ProblemBankTableProps) {
             </NeonTableRow>
           ) : (
             problems.map((problem) => (
-              <NeonTableRow key={problem.id}>
+              // The title link is stretched over the row, so the whole row
+              // opens the problem; the action button sits above it.
+              <NeonTableRow key={problem.id} clickable className="relative">
                 <NeonTableCell className="font-mono text-[13px] text-text-muted">
                   {formatProblemId(problem.id)}
                 </NeonTableCell>
                 <NeonTableCell className="text-[14px] font-semibold">
-                  {problem.title}
+                  <Link
+                    href={`/problems/${problem.id}`}
+                    className="rounded-badge outline-none after:absolute after:inset-0 hover:text-accent-green focus-visible:ring-3 focus-visible:ring-accent-green-tint"
+                  >
+                    {problem.title}
+                  </Link>
                 </NeonTableCell>
                 <NeonTableCell>
                   <div className="flex gap-1.5">
@@ -86,6 +94,7 @@ export default function ProblemBankTable({ problems }: ProblemBankTableProps) {
                   <NeonButton
                     variant="outline-accent"
                     size="xs"
+                    className="relative z-10"
                     aria-label={t("addToCourseLabel", {
                       title: problem.title,
                     })}

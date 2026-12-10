@@ -594,3 +594,15 @@
       0 0 2px rgba(74, 222, 128, 1);
   }
 }
+
+/* Monaco decorations: Monaco adds these classes to its own DOM. */
+@layer components {
+  .code-editor-error-line {
+    background-color: var(--color-semantic-hard-tint);
+  }
+
+  .code-editor-error-margin {
+    background-color: var(--color-semantic-hard-tint);
+    box-shadow: inset 2px 0 0 var(--color-semantic-hard);
+  }
+}

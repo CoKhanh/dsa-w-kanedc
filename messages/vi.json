@@ -57,5 +57,52 @@
     "addToCourse": "Thêm vào khóa học",
     "addToCourseLabel": "Thêm {title} vào khóa học",
     "empty": "Không có bài tập nào khớp với bộ lọc."
+  },
+  "ProblemWorkspace": {
+    "problemCode": "Problem_{id}",
+    "notFoundTitle": "Không tìm thấy bài tập",
+    "testCases": "Test case",
+    "testCaseInput": "Đầu vào: {input}",
+    "testCaseStatus": {
+      "pass": "Đạt",
+      "fail": "Lỗi",
+      "pending": "Chờ"
+    },
+    "language": "Ngôn ngữ",
+    "runCode": "Chạy code",
+    "reRun": "Chạy lại",
+    "editorLoading": "Đang tải trình soạn thảo…",
+    "console": {
+      "title": "Bảng điều khiển",
+      "errors": "{count} lỗi",
+      "allPassed": "Đạt tất cả",
+      "running": "Đang chạy các test case...",
+      "passed": "Test case {id} đạt",
+      "failed": "Test case {id} lỗi: {input}",
+      "expected": "Kỳ vọng:",
+      "received": "Nhận được:",
+      "runtime": "Thời gian chạy:",
+      "memory": "Bộ nhớ:",
+      "finished": "Hoàn tất:",
+      "runtimeValue": "{value}ms",
+      "memoryValue": "{value}MB"
+    },
+    "assessments": {
+      "title": "Bài kiểm tra",
+      "status": {
+        "open": "Mở",
+        "locked": "Đã khóa"
+      },
+      "due": "Hạn: {date}",
+      "overdue": "Quá hạn {days} ngày",
+      "createNew": "Tạo mới"
+    },
+    "schedule": {
+      "title": "Lịch",
+      "calendarLabel": "Tháng này",
+      "eventsLabel": "Sự kiện sắp tới",
+      "event": "{time} - {title}",
+      "hasEvents": "có sự kiện"
+    }
   }
 }
