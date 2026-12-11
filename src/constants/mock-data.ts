@@ -1,5 +1,11 @@
 import { EDifficulty } from "@/types/difficulty";
-import { EStudentStatus } from "@/types/status";
+import { EProgrammingLanguage } from "@/types/language";
+import { IRunResult } from "@/types/run-result";
+import {
+  EAssessmentStatus,
+  EStudentStatus,
+  ETestCaseStatus,
+} from "@/types/status";
 
 export const mockCourse = {
   id: "cs101",
@@ -280,3 +286,131 @@ export const mockBankProblems = [
     courses: ["ALG-101", "MATH-440"],
   },
 ];
+
+/** What "Run code" returns for #042 in each language, until a real runner exists. */
+const lcsRunResults: Record<EProgrammingLanguage, IRunResult> = {
+  [EProgrammingLanguage.PYTHON]: {
+    runtimeMs: 42,
+    memoryMb: 14.2,
+    errorLine: 8,
+    testResults: [
+      { testCaseId: 1, status: ETestCaseStatus.PASS },
+      { testCaseId: 2, status: ETestCaseStatus.PASS },
+      {
+        testCaseId: 3,
+        status: ETestCaseStatus.FAIL,
+        received: "1",
+        error: "IndexError: string index out of range at line 8",
+      },
+    ],
+  },
+  [EProgrammingLanguage.JAVASCRIPT]: {
+    runtimeMs: 38,
+    memoryMb: 41.6,
+    errorLine: null,
+    testResults: [
+      { testCaseId: 1, status: ETestCaseStatus.PASS },
+      { testCaseId: 2, status: ETestCaseStatus.PASS },
+      { testCaseId: 3, status: ETestCaseStatus.PASS },
+    ],
+  },
+};
+
+/** Workspace details for problems in `mockBankProblems`, keyed by the same id. */
+export const mockProblemDetails = [
+  {
+    id: 42,
+    /** Inline code is wrapped in backticks. */
+    description:
+      "Given two strings `text1` and `text2`, return the length of their longest common subsequence. If there is no common subsequence, return 0.",
+    testCases: [
+      {
+        id: 1,
+        input: '"abcde", "ace"',
+        expected: "3",
+        status: ETestCaseStatus.PASS,
+      },
+      {
+        id: 2,
+        input: '"abc", "abc"',
+        expected: "3",
+        status: ETestCaseStatus.PASS,
+      },
+      {
+        id: 3,
+        input: '"abc", "def"',
+        expected: "0",
+        status: ETestCaseStatus.PENDING,
+      },
+    ],
+    starterCode: {
+      [EProgrammingLanguage.PYTHON]: [
+        "class Solution:",
+        "  def longestCommonSubsequence(self, text1: str, text2: str) -> int:",
+        "    m, n = len(text1), len(text2)",
+        "    dp = [[0] * (n + 1) for _ in range(m + 1)]",
+        "",
+        "    for i in range(1, m + 1):",
+        "      for j in range(1, n + 1):",
+        "        if text1[i-1] == text2[j-1]:",
+        "          dp[i][j] = dp[i-1][j-1] + 1",
+      ].join("\n"),
+      [EProgrammingLanguage.JAVASCRIPT]: [
+        "function longestCommonSubsequence(text1, text2) {",
+        "  const m = text1.length;",
+        "  const n = text2.length;",
+        "  const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));",
+        "",
+        "  for (let i = 1; i <= m; i++) {",
+        "    for (let j = 1; j <= n; j++) {",
+        "      dp[i][j] =",
+        "        text1[i - 1] === text2[j - 1]",
+        "          ? dp[i - 1][j - 1] + 1",
+        "          : Math.max(dp[i - 1][j], dp[i][j - 1]);",
+        "    }",
+        "  }",
+        "",
+        "  return dp[m][n];",
+        "}",
+      ].join("\n"),
+    },
+    runResults: lcsRunResults,
+  },
+];
+
+export const mockAssessments = [
+  {
+    id: "recursion-basics",
+    title: "Recursion Basics",
+    status: EAssessmentStatus.OPEN,
+    dueLabel: "Oct 24, 11:59 PM",
+    overdueDays: 0,
+  },
+  {
+    id: "bit-manipulation",
+    title: "Bit Manipulation",
+    status: EAssessmentStatus.LOCKED,
+    dueLabel: "Oct 2, 11:59 PM",
+    overdueDays: 2,
+  },
+];
+
+export const mockSchedule = {
+  daysInMonth: 31,
+  /** Days with a lecture, deadline or office hours. */
+  markedDays: [4, 13, 22],
+  events: [
+    {
+      id: "graph-theory",
+      time: "14:00",
+      title: "Graph Theory Lecture",
+      tone: "green",
+    },
+    {
+      id: "office-hours",
+      time: "16:30",
+      title: "Office Hours (Zoom)",
+      tone: "magenta",
+    },
+  ],
+} as const;

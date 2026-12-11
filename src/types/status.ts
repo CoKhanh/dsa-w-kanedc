@@ -9,3 +9,14 @@ export enum EStudentStatus {
   IDLE = "idle",
   OFFLINE = "offline",
 }
+
+export enum ETestCaseStatus {
+  PASS = "pass",
+  FAIL = "fail",
+  PENDING = "pending",
+}
+
+export enum EAssessmentStatus {
+  OPEN = "open",
+  LOCKED = "locked",
+}
